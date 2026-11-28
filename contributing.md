@@ -20,8 +20,8 @@ A pattern PR is accepted when ALL of these are true:
 - [ ] If `lane: gemini`, pattern places system prompt at top (Gemini doctrine).
 - [ ] If `lane: oss`, pattern documents required chat template.
 - [ ] If `category: introspect` or `profile`, the pattern includes the boundary disclosure + crisis routing.
-- [ ] CI enforces: attribution + license check on new patterns.
-- [ ] Reviewers check: schema shape, brand-voice phrases, promptfoo results when available.
+- [ ] CI finds the strings `attribution:` and `license:` in each newly added `pattern.md`.
+- [ ] Reviewers verify the provenance fields and their values, schema shape, brand-voice phrases, and promptfoo results when available.
 
 ## Step-by-step
 
@@ -135,10 +135,10 @@ Maintainer merges. `@prompt-librarian` may auto-route into rankings.
 When you open a PR that touches `prompts/**`, GitHub Actions runs the [`eval-on-pr`](./.github/workflows/eval-on-pr.yaml) workflow:
 
 - **Schema validation** — currently only lists changed `pattern.md` files and exits 0. Frontmatter validation against `prompt-engine/schema/pattern.schema.json` is planned but not yet wired (see the `TODO` in the workflow).
-- **Attribution check** — every *new* pattern must declare `provenance.attribution` and `provenance.license`. PRs that strip attribution fail this gate.
-- **Optional `promptfoo` run** — runs only when a maintainer has configured `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` as repo secrets. Forks and external contributors get a green check without burning maintainer API credit; maintainers can re-run the workflow with secrets attached when they want a live signal.
+- **Attribution check** — for newly added `pattern.md` files, the step searches the whole file for the literal strings `attribution:` and `license:`. Reviewers verify that both fields have the correct values under `provenance` and that edits to existing patterns preserve attribution.
+- **Optional `promptfoo` run** — after the first job succeeds, provider evaluation runs on changed patterns with an `evals/promptfoo.yaml` when the workflow has access to either provider API key. With neither key available, the evaluation steps are skipped. The workflow treats a failing `promptfoo eval` command as informational.
 
-The PR is mergeable when the attribution/license check on newly added patterns passes. `promptfoo` is informational — it does not block the merge.
+A newly added pattern missing either string fails the attribution step. Reviewers apply the contributor checklist before recommending merge.
 
 ## Questions?
 
