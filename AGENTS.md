@@ -6,9 +6,9 @@ This is the curated, machine-readable corpus of elite prompts — attributed, li
 
 ## Working in this repo
 
-- **No package manager here.** There is no `package.json`. Do not add `npm install` / `pnpm install` instructions without first adding real tooling — today everything (rankings, registry) is hand-maintained.
+- **Node tools:** Run `npm ci` to install the locked dependencies for frontmatter validation, linting and index generation. Rankings are hand-maintained.
 - **Branch:** `main` is the trunk. Cut a feature branch per change; PR back to `main`.
-- **CI:** `.github/workflows/eval-on-pr.yaml` runs on PRs touching `prompts/**`. It enforces attribution/license on new patterns and lists changed patterns for schema checking (the schema-validation step is a stub — see the workflow's `TODO`). promptfoo eval only fires if `OPENAI_API_KEY`/`ANTHROPIC_API_KEY` secrets are set; otherwise it's skipped, not failed.
+- **CI:** `.github/workflows/eval-on-pr.yaml` validates the corpus against the pinned prompt-engine schema, checks attribution and runs deterministic fixtures. The optional Promptfoo job needs an OpenAI or Anthropic secret.
 
 ## Repo layout
 
@@ -24,7 +24,7 @@ This is the curated, machine-readable corpus of elite prompts — attributed, li
 ## Conventions
 
 - Verb-prefixed pattern folder names (Fabric convention): `extract_wisdom`, not `wisdom_extractor`.
-- Every new `pattern.md` needs `provenance.attribution` and `provenance.license` in frontmatter — CI blocks new patterns missing either.
+- Each `pattern.md` needs `provenance.attribution` and `provenance.license` in frontmatter. External imports also need an HTTPS or HTTP source URL.
 - Patterns in `introspect`/`profile` categories carry hard psyche-layer boundaries (maps only, no clinical framing, explicit crisis-routing) — see the README's "Psyche layer notice" before touching those.
 - Never strip attribution when importing from Fabric / awesome-*-prompts / lab docs.
 - No AI-slop phrases in pattern bodies or docs: "delve", "dive into", "certainly", "absolutely", "it's worth noting".

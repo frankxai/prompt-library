@@ -1,6 +1,6 @@
 # Prompt Library
 
-> A Library-of-Alexandria node aggregating elite prompts across labs with full attribution, licensing, evaluation scores, and red-team verdicts.
+> A machine-readable prompt collection with source attribution, licensing and evidence status.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Code of Conduct](https://img.shields.io/badge/code%20of%20conduct-Contributor%20Covenant%202.1-blue.svg)](./CODE_OF_CONDUCT.md)
@@ -10,19 +10,19 @@
 
 ## What it is
 
-A curated, machine-readable corpus of prompts. Every entry:
+A curated, machine-readable corpus of prompts.
 
-- **Evaluated** — promptfoo eval score across multiple labs.
+- **Evaluation status** — fixture metadata and a model score when a run supplies one.
 - **Attributed** — source, author, license declared.
 - **Lab-tagged** — Claude / GPT / Gemini / OSS / Cross-lab.
-- **Red-teamed** — adversarial audit before publish.
+- **Audit status** — pending, static review, or an adversarial assessment where recorded.
 - **Versioned** — semver bump rules for changes.
 
 The corpus is produced by the agents in the companion repo [`frankxai/prompt-engine`](https://github.com/frankxai/prompt-engine).
 
 Three commitments:
 
-1. **No vibes.** Every published prompt has provenance, license, eval score, and red-team verdict.
+1. **Inspect the evidence.** Every corpus entry has provenance and license fields. Evaluation and audit fields record the latest known status.
 2. **Library of Alexandria.** We aggregate, attribute, and preserve — never strip attribution.
 3. **Same schema for everyone.** Frank, an LLM, the open-source world — all use the same folder-per-pattern shape.
 
@@ -120,7 +120,7 @@ Pull requests welcome. Quick path:
 4. Submit PR.
 5. CI (`.github/workflows/eval-on-pr.yaml`) runs on any PR touching `prompts/**`:
    - Attribution check — new `pattern.md` files must declare `attribution:` and `license:`; missing either fails the PR.
-   - Schema validation — currently a stub that lists changed patterns but does not yet enforce `pattern.schema.json` (see the `TODO` in the workflow). Validate manually until this lands.
+    - Schema validation — checks all patterns against a pinned `prompt-engine/schema/pattern.schema.json` revision with compatibility rules for existing IDs, tags and evidence metadata.
    - promptfoo eval — only runs if the repo has `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` configured as a secret; otherwise this step is skipped, not failed.
    - There is no automated brand-voice/banned-phrase gate yet — check manually against the Anti-patterns list below.
 6. Two reviewers must sign off before merge.
@@ -197,7 +197,7 @@ Two ranking views:
 - [`rankings/top-50.md`](./rankings/top-50.md) — Editorial picks, curated by `@prompt-librarian`.
 - [`rankings/by-eval-score.md`](./rankings/by-eval-score.md) — Hand-maintained from promptfoo eval scores.
 
-This repo has no `package.json` or build script today, so both views are maintained by hand — update them directly in the same PR that adds or re-scores a pattern.
+The rankings are maintained by hand. Update them in the same PR when a pattern is re-scored or qualifies for a ranking.
 
 ---
 

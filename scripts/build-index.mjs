@@ -1,9 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'node:url';
 import YAML from 'yaml';
 
 // Parse YAML frontmatter with the `yaml` package, then validate the resulting JS values.
-function parseFrontmatter(content, filepath) {
+export function parseFrontmatter(content, filepath) {
   content = content.replace(/\r\n/g, '\n');
   const match = content.match(/^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/);
   if (!match) {
@@ -280,4 +281,6 @@ components:
 
 }
 
-buildIndex();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  buildIndex();
+}

@@ -1,15 +1,41 @@
-# Examples — analyze_claims
+# Analyze Claims Examples
 
-## Example 1
-**INPUT**: "Remote work makes people lazier. Within five years, most knowledge workers will return to offices. The data is obvious."
+Synthetic examples with hand-written expected outputs.
 
-**OUTPUT** (excerpt):
+### Example 1 · Product claim
+
+**Input:** The pilot included 24 support agents. The median resolution time fell from 16 minutes to 12. Our tool caused the reduction. It is the best interface we have used.
+
+**Expected output:**
+
 ## FACTUAL CLAIMS
-1. "Remote work makes people lazier." Testability 6/10 — requires productivity proxy + control group.
-2. "The data is obvious." Testability 8/10 — name the data, check the citation.
+1. **"The pilot included 24 support agents."** — Testability: 10/10. Check: Compare the enrollment register and attendance records. In-text evidence: none.
+2. **"The median resolution time fell from 16 minutes to 12."** — Testability: 9/10. Check: Recompute medians from timestamped tickets with the same inclusion rules for both periods. In-text evidence: none.
+3. **"Our tool caused the reduction."** — Testability: 5/10. Check: Compare with a control group and account for changes in case mix and staffing. In-text evidence: none.
+
 ## OPINION CLAIMS
-- (none clearly bounded)
+1. **"It is the best interface we have used."** — The author expresses a preference without defining an objective criterion.
+
 ## PREDICTION CLAIMS
-1. "Most knowledge workers will return to offices within five years." Specificity moderate.
+None identified.
+
 ## RHETORICAL DEVICES
-- "The data is obvious" appeals to authority without naming the data.
+None identified.
+
+### Example 2 · Conditional forecast
+
+**Input:** If two regional teams deploy by March, we expect the median wait to fall below six minutes by June. Who would settle for slow queues?
+
+**Expected output:**
+
+## FACTUAL CLAIMS
+None identified.
+
+## OPINION CLAIMS
+None identified.
+
+## PREDICTION CLAIMS
+1. **"If two regional teams deploy by March, we expect the median wait to fall below six minutes by June."** — A conditional forecast with a June time horizon.
+
+## RHETORICAL DEVICES
+1. **"Who would settle for slow queues?"** — A rhetorical question invites agreement.
