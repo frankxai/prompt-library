@@ -26,7 +26,7 @@ This file is the master provenance map. Every upstream source we import from is 
   - `analyze_paper` — from `data/patterns/analyze_paper/` (paraphrased)
   - `analyze_threat_report` — from `data/patterns/analyze_threat_report/` (paraphrased)
   - `analyze_logs` — from `data/patterns/analyze_logs/` (paraphrased)
-  - `analyze_claims` — from `data/patterns/analyze_claims/` (paraphrased)
+  - `analyze_claims` — adapted from [Analyze Claims at Fabric revision 77d64de](https://github.com/danielmiessler/Fabric/blob/77d64dece8814f88d1371940a963d0e3b8d966bc/data/patterns/analyze_claims/system.md)
   - `analyze_incident` — from `data/patterns/analyze_incident/` (paraphrased)
   - `create_quiz` — from `data/patterns/create_quiz/` (paraphrased)
   - `create_summary` — from `data/patterns/create_summary/` (paraphrased)
