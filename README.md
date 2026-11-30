@@ -176,7 +176,24 @@ Two ranking views:
 - [`rankings/top-50.md`](./rankings/top-50.md) — Editorial picks, curated by `@prompt-librarian`.
 - [`rankings/by-eval-score.md`](./rankings/by-eval-score.md) — Hand-maintained from promptfoo eval scores.
 
-This repo has no `package.json` or build script today, so both views are maintained by hand — update them directly in the same PR that adds or re-scores a pattern.
+Ranking views stay hand-maintained — update them in the same PR that adds or re-scores a pattern.
+
+---
+
+## Catalog (machine-readable build)
+
+`npm run build` lints every pattern and emits two deterministic JSON files under `dist/`:
+
+- `dist/catalog.json` — full catalog: frontmatter, prompt body, examples, README, and a derived AEO block (question, keywords, FAQ) per pattern.
+- `dist/index.json` — slim catalog for list rendering: metadata plus the derived AEO block, no bodies.
+
+The AEO block is generated from real fields (description, lane doctrine, provenance, eval status); it is marked `derived: true` and never asserts search volume or ranking data. Regenerate the catalog whenever a pattern or the taxonomy changes, and commit `dist/` so consuming sites get deterministic, network-free data.
+
+```bash
+npm run lint:prompts   # frontmatter lint (the same rules CI enforces)
+npm run build:catalog  # regenerate dist/catalog.json + dist/index.json
+npm run build          # both
+```
 
 ---
 
