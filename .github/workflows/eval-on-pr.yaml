@@ -4,6 +4,13 @@ on:
   pull_request:
     paths:
       - 'prompts/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package*.json'
+      - '.github/workflows/eval-on-pr.yaml'
+
+permissions:
+  contents: read
 
 jobs:
   schema-validate:
@@ -11,49 +18,22 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: frankxai/prompt-engine
+          ref: 1918fd7d1a6fc337b0ea33bd62b8b3efce953286
+          path: .prompt-engine
+          sparse-checkout: schema
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - name: Install ajv-cli
-        run: npm install -g ajv-cli ajv-formats
+      - run: npm ci
       - name: Validate pattern frontmatter
-        run: |
-          # Extract frontmatter from each changed pattern.md, validate against schema/.
-          # Schema location: pull from prompt-engine repo or vendor a copy here.
-          echo "Schema validation runs on changed patterns only"
-          # Find changed pattern.md files in this PR.
-          CHANGED=$(git diff --name-only origin/main...HEAD | grep 'prompts/.*/pattern\.md$' || true)
-          if [ -z "$CHANGED" ]; then
-            echo "No pattern.md changes — skipping schema validation."
-            exit 0
-          fi
-          echo "Changed patterns:"
-          echo "$CHANGED"
-          # TODO: vendor or fetch prompt-engine/schema/pattern.schema.json then:
-          # for f in $CHANGED; do ajv validate -s schema/pattern.schema.json -d <(node scripts/extract-frontmatter.js "$f"); done
-
-      - name: Check attribution
-        run: |
-          # For new patterns (added in this PR), require provenance.attribution + provenance.license.
-          # Fail the PR if any new pattern lacks these.
-          NEW=$(git diff --name-only --diff-filter=A origin/main...HEAD | grep 'prompts/.*/pattern\.md$' || true)
-          if [ -z "$NEW" ]; then
-            echo "No new patterns added — skipping attribution check."
-            exit 0
-          fi
-          FAIL=0
-          for f in $NEW; do
-            if ! grep -q 'attribution:' "$f"; then
-              echo "::error file=$f::missing provenance.attribution"
-              FAIL=1
-            fi
-            if ! grep -q 'license:' "$f"; then
-              echo "::error file=$f::missing provenance.license"
-              FAIL=1
-            fi
-          done
-          exit $FAIL
+        run: node scripts/validate-frontmatter.mjs .prompt-engine/schema/pattern.schema.json prompts/*/pattern.md
+      - name: Run deterministic prompt fixtures
+        run: node --test prompts/analyze_claims/evals/contract.test.cjs
 
   optional-promptfoo:
     # Runs only if a maintainer has added at least one provider API key as a repo secret.

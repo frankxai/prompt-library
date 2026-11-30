@@ -134,11 +134,12 @@ Maintainer merges. `@prompt-librarian` may auto-route into rankings.
 
 When you open a PR that touches `prompts/**`, GitHub Actions runs the [`eval-on-pr`](./.github/workflows/eval-on-pr.yaml) workflow:
 
-- **Schema validation** — currently only lists changed `pattern.md` files and exits 0. Frontmatter validation against `prompt-engine/schema/pattern.schema.json` is planned but not yet wired (see the `TODO` in the workflow).
-- **Attribution check** — every *new* pattern must declare `provenance.attribution` and `provenance.license`. PRs that strip attribution fail this gate.
+- **Schema validation** checks the corpus against a pinned `prompt-engine/schema/pattern.schema.json` revision. Run `node scripts/validate-frontmatter.mjs /path/to/prompt-engine/schema/pattern.schema.json prompts/*/pattern.md` after `npm ci` to reproduce it.
+- **Attribution** requires nonblank `provenance.attribution`, a recognized `provenance.license`, and a valid HTTP(S) source URL for external imports.
+- **Deterministic fixtures** check expected outputs and failure cases without a provider key. A fixture pass leaves model scores pending until a model run produces them.
 - **Optional `promptfoo` run** — runs only when a maintainer has configured `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` as repo secrets. Forks and external contributors get a green check without burning maintainer API credit; maintainers can re-run the workflow with secrets attached when they want a live signal.
 
-The PR is mergeable when the attribution/license check on newly added patterns passes. `promptfoo` is informational — it does not block the merge.
+Schema validation and deterministic fixtures must pass. Promptfoo results are informational.
 
 ## Questions?
 
