@@ -169,6 +169,23 @@ See [`ATTRIBUTION.md`](./ATTRIBUTION.md) for the full provenance map.
 
 ---
 
+## Private cluster import
+
+A personal corpus (for example a ChatGPT data export) can be turned into
+pattern-shaped folders with the same frontmatter this library uses:
+
+```
+node scripts/import-chatgpt-clusters.mjs --input <clusters.json> --output <dir>
+```
+
+The output is a private reading surface, not a library contribution: each
+folder gets one recurring-ask card with `license: Private — do not publish` in
+its provenance. The script refuses to write inside this repository, so personal
+prompts never reach the public corpus. To publish a cluster here, it must go
+through the normal contribution path: attribution, license, eval, red-team.
+
+---
+
 ## Use as an API
 
 The prompt library can be consumed as a community API v0 without a server, served directly from `raw.githubusercontent.com`.
