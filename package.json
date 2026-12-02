@@ -2,6 +2,11 @@
   "name": "prompt-library",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "lint:prompts": "node scripts/lint-prompts.mjs",
+    "build": "npm run lint:prompts && npm run build:catalog"
+  },
   "dependencies": {
     "yaml": "2.9.1"
   },

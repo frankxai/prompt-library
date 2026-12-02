@@ -1422,6 +1422,22 @@
     "path": "prompts/improve_prompt/pattern.md"
   },
   {
+    "id": "improve_prompt_request_delivery",
+    "title": "Improve Prompt Request Delivery",
+    "category": "improve",
+    "tags": [
+      "prompt-optimizer",
+      "prompt-books",
+      "prompt-delivery",
+      "eval-rubric"
+    ],
+    "model_targets": [
+      "cross-lab"
+    ],
+    "license": "MIT",
+    "path": "prompts/improve_prompt_request_delivery/pattern.md"
+  },
+  {
     "id": "improve_writing",
     "title": "Improve Writing",
     "category": "improve",
