@@ -15,6 +15,7 @@ This is the curated, machine-readable corpus of elite prompts — attributed, li
 | Path | What |
 |---|---|
 | `prompts/<verb>_<topic>/` | One folder per pattern: `pattern.md` (frontmatter + prompt), `examples.md`, `evals/promptfoo.yaml`, `README.md` |
+| `muse/` | Prompts for Meta's Muse and for passing work between Muse, Claude, ChatGPT and Grok. Own format and validator, see `muse/README.md`. A prompt's status comes only from `muse/test-runs.yaml` |
 | `taxonomy/lanes.yaml`, `categories.yaml`, `techniques.yaml` | Controlled vocab a pattern's frontmatter must draw from |
 | `rankings/top-50.md`, `by-eval-score.md` | Hand-maintained ranking views — update in the same PR as the pattern change |
 | `ATTRIBUTION.md` | Master provenance map for imported (non-original) patterns |

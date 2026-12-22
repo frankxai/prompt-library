@@ -52,6 +52,8 @@ Pattern frontmatter validates against [`prompt-engine/schema/pattern.schema.json
 
 See [`prompts/extract_wisdom/`](./prompts/extract_wisdom/) for a complete worked example.
 
+Prompts for agent apps live apart, because they need an account and a person to run them. See [`muse/`](./muse/) for Meta's Muse and for passing work between Muse, Claude, ChatGPT and Grok.
+
 ---
 
 ## Lanes
