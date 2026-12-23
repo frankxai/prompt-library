@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'prompts/**'
+      - 'muse/**'
       - 'scripts/**'
       - 'tests/**'
       - 'package*.json'
@@ -34,6 +35,10 @@ jobs:
         run: node scripts/validate-frontmatter.mjs .prompt-engine/schema/pattern.schema.json prompts/*/pattern.md
       - name: Run deterministic prompt fixtures
         run: node --test prompts/analyze_claims/evals/contract.test.cjs
+      - name: Validate the Muse prompts
+        run: |
+          node --test tests/build-muse.test.mjs
+          node scripts/build-muse.mjs --check
 
   optional-promptfoo:
     # Runs only if a maintainer has added at least one provider API key as a repo secret.
