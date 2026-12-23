@@ -75,3 +75,24 @@ test('--check fails when generated files are out of date', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /catalog\.json, README\.md/);
 });
+
+const book = (id) => JSON.parse(fs.readFileSync(file('catalog.json'), 'utf8')).playbooks.find((p) => p.id === id);
+
+test('seven playbooks cover identity, soul, memory, goals, tasks, permissions and handoffs', () => {
+  assert.equal(build().status, 0);
+  const ids = JSON.parse(fs.readFileSync(file('catalog.json'), 'utf8')).playbooks.map((p) => p.id);
+  assert.deepEqual(ids, ['identity', 'soul', 'memory', 'goals', 'tasks', 'permissions', 'handoffs']);
+});
+
+test('a playbook that names a missing prompt fails the build', () => {
+  edit('playbooks/soul.md', '- write-soul', '- write-nothing');
+  const result = build();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /unknown prompt write-nothing/);
+});
+
+test('an untested prompt is never counted as passed in a playbook', () => {
+  build();
+  assert.equal(book('identity').tested, 0);
+  assert.equal(book('handoffs').tested, 1);
+});

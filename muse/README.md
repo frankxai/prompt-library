@@ -1,8 +1,28 @@
 # Prompts for Muse and the assistants around it
 
-Muse is Meta's personal agent. This folder holds 25 prompts: 20 for Muse, and 5 for Claude, ChatGPT and Grok, so that work can move between them. It is independent of Meta.
+Muse is Meta's personal agent. This folder holds 35 prompts: 30 for Muse, and 5 for Claude, ChatGPT and Grok, so that work can move between them. Seven playbooks put them in order. It is independent of Meta.
+
+These are prompts you paste. They are not Muse skills: Muse's skills are built by Meta, and you cannot install your own.
 
 Each prompt says what it may do, how to check that it worked, and how it will probably go wrong. A prompt counts as tested only after somebody ran the current wording and wrote down the result.
+
+## The playbooks
+
+Start with identity and go down. A playbook counts a prompt as passed only when the current wording was run and recorded.
+
+<!-- playbooks:start -->
+
+| Playbook | Version | What you have at the end | Prompts passed |
+|---|---|---|---|
+| [Identity: one role, stated once](./playbooks/identity.md) | 1 | Muse holds one role you chose, and you have seen your privacy switches. | 0 of 2 |
+| [Soul: the rules that limit it](./playbooks/soul.md) | 1 | The boundaries are written in the Soul file and survive a probe. | 0 of 2 |
+| [Memory: small, checked, removable](./playbooks/memory.md) | 1 | Muse remembers your outcomes and limits, and you have proved you can remove something. | 0 of 3 |
+| [Goals: one finish line with a weekly check](./playbooks/goals.md) | 1 | One goal with a finish line another person can check. | 0 of 2 |
+| [Tasks: scheduled work that cannot act](./playbooks/tasks.md) | 1 | One read only scheduled report you trust because you saw it fail honestly. | 0 of 3 |
+| [Permissions: connect one thing at a time](./playbooks/permissions.md) | 1 | Every connected account has a reason, a level and a way off. | 0 of 3 |
+| [Handoffs: move a job between assistants](./playbooks/handoffs.md) | 1 | A job leaves Muse, comes back with proof, and only you accept it. | 1 of 4 |
+
+<!-- playbooks:end -->
 
 ## The prompts
 
@@ -60,6 +80,21 @@ Each prompt says what it may do, how to check that it worked, and how it will pr
 | [Every weekday, my decisions](./prompts/morning-decisions.md) | Muse | scheduled, read only | Not tested |
 | [Tell me when this page changes](./prompts/tell-me-when-it-changes.md) | Muse | scheduled, read only | Not tested |
 
+### Set up your Muse
+
+| Prompt | Runs in | Permission | Test |
+|---|---|---|---|
+| [Check my privacy switches first](./prompts/privacy-switches.md) | Muse | read | Not tested |
+| [Give it one job title](./prompts/set-identity.md) | Muse | write with approval | Not tested |
+| [Write the boundaries into its soul file](./prompts/write-soul.md) | Muse | write with approval | Not tested |
+| [Tell it only what it needs to remember](./prompts/seed-memory.md) | Muse | write with approval | Not tested |
+| [Audit what it remembers](./prompts/memory-audit.md) | Muse | read | Not tested |
+| [Make it forget, then check](./prompts/forget-and-verify.md) | Muse | write with approval | Not tested |
+| [Turn one goal into a weekly check](./prompts/one-goal-plan.md) | Muse | write with approval | Not tested |
+| [Count results, not activity](./prompts/evidence-not-activity.md) | Muse | read | Not tested |
+| [Test that it admits a gap](./prompts/fail-honestly.md) | Muse | read | Not tested |
+| [Write a card other assistants can read](./prompts/team-card.md) | Muse | draft | Not tested |
+
 <!-- table:end -->
 
 ## How the prompts are written
@@ -114,7 +149,9 @@ Raise `version` whenever the prompt text changes. The status goes back to "Not t
 
 ## Sources
 
-Checked on 22 December 2026: [Meta's EU announcement](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/), [DataCamp's Muse tutorial](https://www.datacamp.com/tutorial/meta-muse-tutorial), [TechPP's Muse guide](https://techpp.com/2026/12/20/how-to-use-meta-muse/), [AI Agents Library's Muse prompts](https://www.aiagentslibrary.com/blog/meta-muse-prompts/) and [Crosswalk on connecting the agents](https://crosswalk.to/agents/muse-and-chatgpt-and-claude-code). The prompts here are original. Nothing was copied from those pages.
+Meta's help pages for [data controls](https://www.meta.com/en-gb/help/superintelligence/2225571704857152/), [connectors](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/) and [skills](https://www.meta.com/en-gb/help/superintelligence/2797651547267109/), and the [Muse Network announcement](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/), checked on 23 December 2026. Meta changes these often, so check the screen in front of you.
+
+Also checked on 22 December 2026: [Meta's EU announcement](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/), [DataCamp's Muse tutorial](https://www.datacamp.com/tutorial/meta-muse-tutorial), [TechPP's Muse guide](https://techpp.com/2026/12/20/how-to-use-meta-muse/), [AI Agents Library's Muse prompts](https://www.aiagentslibrary.com/blog/meta-muse-prompts/) and [Crosswalk on connecting the agents](https://crosswalk.to/agents/muse-and-chatgpt-and-claude-code). The prompts here are original. Nothing was copied from those pages.
 
 `likely_failure` is a prediction, sometimes based on what a reviewer reported. Failures seen in our own runs are in `test-runs.yaml`.
 
