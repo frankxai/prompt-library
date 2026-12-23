@@ -135,7 +135,7 @@ Only you write "Accepted". The records are plain text, so they work by copy and 
 ## Test one
 
 1. Open a prompt file and replace each `{{slot}}` with its `test` value. `catalog.json` has this ready as `test_prompt`.
-2. Run it, do the `test_step` if there is one, and go through `checks`.
+2. Do the `before_test` step if there is one. Run the prompt, do the `test_step` if there is one, and go through `checks`.
 3. Add the result to `test-runs.yaml`, including failures.
 4. Run `npm run build:muse`.
 

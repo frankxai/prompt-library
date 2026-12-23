@@ -19,6 +19,12 @@ const root = args.find((a) => !a.startsWith('--')) ?? 'muse';
 const errors = [];
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
+// Date.parse accepts or rolls over days such as 31 February, so compare the round trip.
+const isDate = (v) => {
+  if (!isText(v) || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+};
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 function parsePrompt(file) {
@@ -46,7 +52,7 @@ function parsePrompt(file) {
 
   const slots = meta.slots ?? {};
   const used = new Set([...prompt.matchAll(/{{(\w+)}}/g)].map((m) => m[1]));
-  for (const slot of used) if (!(slot in slots)) fail(`{{${slot}}} is not described in slots`);
+  for (const slot of used) if (!Object.hasOwn(slots, slot)) fail(`{{${slot}}} is not described in slots`);
   for (const [slot, value] of Object.entries(slots)) {
     if (!used.has(slot)) fail(`slot ${slot} is not used in the prompt`);
     if (!isText(value?.ask) || !isText(value?.test)) fail(`slot ${slot} needs ask and test text`);
@@ -65,8 +71,9 @@ function loadRuns(prompts) {
   runs.forEach((run, i) => {
     const fail = (msg) => errors.push(`test-runs entry ${i + 1}: ${msg}`);
     if (!versions.has(run.prompt)) return fail(`unknown prompt ${run.prompt}`);
-    if (!(run.version >= 1 && run.version <= versions.get(run.prompt))) fail('version does not exist');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(run.date) || run.date > today) fail('date must be a real past date, YYYY-MM-DD');
+    if (!Number.isInteger(run.version)) fail('version must be a whole number');
+    else if (run.version < 1 || run.version > versions.get(run.prompt)) fail('version does not exist');
+    if (!isDate(run.date) || run.date > today) fail('date must be a real past date, YYYY-MM-DD');
     if (!RESULTS.includes(run.result)) fail(`result must be one of ${RESULTS.join(', ')}`);
     if (!isText(run.app) || !isText(run.run_by)) fail('app and run_by are required');
     if (run.result !== 'passed' && !isText(run.note)) fail('say in note what went wrong');

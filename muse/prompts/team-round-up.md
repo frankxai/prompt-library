@@ -14,7 +14,7 @@ slots:
   ledger:
     ask: your shared page, such as "my Notion page Agent handoffs"
     test: |-
-      this list. Today is 22 December 2026.
+      this list. Today is 22 December 2026. Every item except D has "done when" checks on its handoff.
       A. Newsletter tools. Owner Claude. Due 18 December. Status Open.
       B. Workshop invite. Owner Claude. Due 23 December. Status Returned. Proof: all four checks. Decision: price or no price.
       C. Dinner options. Owner Muse. Due 8 January. Status Working.

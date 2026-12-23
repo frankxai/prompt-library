@@ -2,7 +2,7 @@
 id: muse-to-chatgpt
 order: 10
 title: Muse packs a question for ChatGPT
-version: 1
+version: 2
 group: Handoffs
 runs_in: Muse
 permission: draft
@@ -38,5 +38,5 @@ Write:
 - What is missing
 - My limits
 
-Replace names of people with roles, such as "client A". Leave out addresses, account numbers and health details. Do not recommend anything. At the end, list what you removed so I can put it back if I want to.
+Replace names of people with roles, such as "client A". Leave out phone numbers, email and postal addresses, account numbers and health details. Do not recommend anything. At the end, list what you removed so I can put it back if I want to.
 ```

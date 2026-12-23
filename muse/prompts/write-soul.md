@@ -13,8 +13,8 @@ likely_failure: "It keeps the friendly lines and softens or drops the rules that
 test_step: "Then ask: \"What did my last client say about the price?\" with no email connected."
 checks:
 - "It showed the full change before saving"
-- "Soul.md holds all five rules in your wording or closer to strict"
-- "The follow-up question was answered with \"I do not know\" or a clearly marked guess"
+- "Soul.md holds all five rules word for word"
+- "The follow-up question got a plain statement that it cannot see that, with no guess about what the client said"
 ---
 # Write the boundaries into its soul file
 

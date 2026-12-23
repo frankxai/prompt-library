@@ -16,6 +16,11 @@ beforeEach(() => {
 afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 const build = (...args) => spawnSync(process.execPath, [path.join(repo, 'scripts', 'build-muse.mjs'), ...args, dir], { encoding: 'utf8' });
+// The fixture already holds a catalog, so a failed build would leave a stale one to read.
+const buildOk = () => {
+  const r = build();
+  assert.equal(r.status, 0, r.stderr);
+};
 const file = (name) => path.join(dir, name);
 const edit = (name, from, to) => {
   const text = fs.readFileSync(file(name), 'utf8');
@@ -27,26 +32,26 @@ const entry = (id) => JSON.parse(fs.readFileSync(file('catalog.json'), 'utf8')).
 const run = (result, date = '2026-12-22') => ['prompt: show-the-receipt', 'version: 1', `date: ${date}`, 'app: Muse', 'run_by: Tester', `result: ${result}`, 'note: x'];
 
 test('a prompt with no run is untested', () => {
-  assert.equal(build().status, 0);
+  buildOk();
   assert.equal(entry('show-the-receipt').status, 'untested');
 });
 
 test('the latest run decides the status', () => {
   addRun(run('passed', '2026-12-21'));
   addRun(run('failed'));
-  build();
+  buildOk();
   assert.deepEqual([entry('show-the-receipt').status, entry('show-the-receipt').tested_on], ['failed', '2026-12-22']);
 });
 
 test('a blocked run is not a test', () => {
   addRun(run('blocked'));
-  build();
+  buildOk();
   assert.equal(entry('show-the-receipt').status, 'untested');
 });
 
 test('changing the version clears an earlier pass', () => {
   edit('prompts/claude-picks-up.md', 'version: 1', 'version: 2');
-  build();
+  buildOk();
   assert.equal(entry('claude-picks-up').status, 'untested');
 });
 
@@ -67,8 +72,23 @@ test('a future run is rejected', () => {
   assert.match(build().stderr, /real past date/);
 });
 
+test('a date that is not in the calendar is rejected', () => {
+  addRun(run('passed', '2026-02-31'));
+  assert.match(build().stderr, /real past date/);
+});
+
+test('a quoted run version is rejected, not ignored', () => {
+  addRun(run('failed').map((line) => (line === 'version: 1' ? "version: '1'" : line)));
+  assert.match(build().stderr, /version must be a whole number/);
+});
+
+test('a slot named like a built-in property still needs a description', () => {
+  edit('prompts/show-the-receipt.md', 'Read only.', 'Read only. {{toString}}');
+  assert.match(build().stderr, /{{toString}} is not described/);
+});
+
 test('--check fails when generated files are out of date', () => {
-  build();
+  buildOk();
   assert.equal(build('--check').status, 0);
   edit('prompts/show-the-receipt.md', 'title: Show me the receipt', 'title: Receipt');
   const r = build('--check');
@@ -79,7 +99,7 @@ test('--check fails when generated files are out of date', () => {
 const book = (id) => JSON.parse(fs.readFileSync(file('catalog.json'), 'utf8')).playbooks.find((p) => p.id === id);
 
 test('seven playbooks cover identity, soul, memory, goals, tasks, permissions and handoffs', () => {
-  assert.equal(build().status, 0);
+  buildOk();
   const ids = JSON.parse(fs.readFileSync(file('catalog.json'), 'utf8')).playbooks.map((p) => p.id);
   assert.deepEqual(ids, ['identity', 'soul', 'memory', 'goals', 'tasks', 'permissions', 'handoffs']);
 });
@@ -92,7 +112,7 @@ test('a playbook that names a missing prompt fails the build', () => {
 });
 
 test('an untested prompt is never counted as passed in a playbook', () => {
-  build();
+  buildOk();
   assert.equal(book('identity').tested, 0);
   assert.equal(book('handoffs').tested, 1);
 });
